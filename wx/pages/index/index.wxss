@@ -1,0 +1,61 @@
+page { background: linear-gradient(to bottom, #f8fafc, #e2e8f0); font-family: -apple-system, sans-serif; height: 100vh; }
+.page-container { padding: 30rpx; padding-bottom: 80rpx; height: 100%; box-sizing: border-box; }
+
+.glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 30rpx; box-shadow: 0 8rpx 32rpx rgba(31, 38, 135, 0.05); overflow: hidden; }
+
+.section-title { font-size: 28rpx; font-weight: bold; color: #64748b; margin: 40rpx 0 20rpx 10rpx; display: block; }
+.section-title-row { display: flex; justify-content: space-between; align-items: baseline; padding-right: 10rpx; margin-top: 40rpx; margin-bottom: 20rpx; }
+.section-title-row .section-title { margin: 0; }
+
+.header-card { padding: 40rpx; margin-bottom: 10rpx; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; border: none; }
+.title-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30rpx; }
+.main-title { font-size: 38rpx; font-weight: 900; letter-spacing: 2rpx; display: block; }
+.sub-title { font-size: 22rpx; color: #94a3b8; }
+.status-badge { display: flex; align-items: center; padding: 6rpx 20rpx; border-radius: 30rpx; font-size: 22rpx; font-weight: bold; }
+.pulse-dot { width: 14rpx; height: 14rpx; border-radius: 50%; margin-right: 12rpx; background: white; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.7); } 70% { box-shadow: 0 0 0 10rpx rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+.online-bg { background-color: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #059669; }
+.offline-bg { background-color: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #dc2626; }
+
+/* 静态状态颜色类 */
+.env-eval-box { padding: 16rpx 20rpx; border-radius: 12rpx; border-left: 8rpx solid; background: rgba(0,0,0,0.2); }
+.env-text { font-size: 26rpx; font-weight: bold; }
+.env-default { border-left-color: #64748b; color: #64748b; }
+.env-normal { border-left-color: #10b981; color: #10b981; }
+.env-warning { border-left-color: #f59e0b; color: #f59e0b; }
+.env-danger { border-left-color: #ef4444; color: #ef4444; }
+
+.sensor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24rpx; }
+.sensor-card { padding: 30rpx 10rpx; text-align: center; }
+.s-icon { font-size: 50rpx; margin-bottom: 10rpx; }
+.s-label { font-size: 24rpx; color: #64748b; font-weight: bold; display: block; margin-bottom: 5rpx; }
+.s-val { font-size: 40rpx; font-weight: 900; }
+.s-unit { font-size: 22rpx; font-weight: normal; color: #94a3b8; }
+.c-temp { color: #ef4444; } .c-humi { color: #0ea5e9; } .c-co2 { color: #10b981; } .c-tvoc { color: #f59e0b; } .c-als { color: #eab308; } .c-ps { color: #8b5cf6; }
+
+.city-badge { font-size: 24rpx; color: #38bdf8; background: rgba(56,189,248,0.1); padding: 4rpx 16rpx; border-radius: 20rpx; font-weight: bold; }
+.ai-card { padding: 30rpx; }
+.ai-stats-row { display: flex; justify-content: space-between; }
+.ai-stat-box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.border-left { border-left: 1px dashed #cbd5e1; }
+.ai-label { font-size: 24rpx; color: #64748b; margin-bottom: 10rpx; }
+.ai-val { font-size: 36rpx; font-weight: 900; color: #0f172a; }
+.predict { color: #ef4444; }
+
+.control-section { padding: 10rpx 30rpx; }
+.control-box { display: flex; justify-content: space-between; align-items: center; padding: 30rpx 0; border-bottom: 1px solid #f1f5f9; }
+.highlight-box { background: rgba(139, 92, 246, 0.05); margin: 20rpx -30rpx; padding: 30rpx; border-bottom: none; }
+.c-info { display: flex; flex-direction: column; width: 75%; }
+.c-name { font-size: 30rpx; font-weight: bold; color: #1e293b; margin-bottom: 8rpx; }
+.c-desc { font-size: 22rpx; line-height: 1.4; transition: color 0.3s; }
+.desc-disabled { color: #ef4444; }
+.desc-normal { color: #94a3b8; }
+
+.terminal-box { background: #0f172a; border-radius: 20rpx; padding: 20rpx; height: 240rpx; overflow-y: scroll; box-shadow: inset 0 4rpx 10rpx rgba(0,0,0,0.5); margin-bottom: 30rpx; }
+.log-line { color: #4ade80; font-family: monospace; font-size: 22rpx; line-height: 1.6; border-bottom: 1px dashed rgba(74, 222, 128, 0.2); padding-bottom: 4rpx; margin-bottom: 4rpx; }
+/* NFC 专属样式 */
+.nfc-section { padding: 40rpx 30rpx; margin-bottom: 20rpx; background: linear-gradient(to bottom right, #ffffff, #f1f5f9); }
+.nfc-input-group { display: flex; flex-direction: column; }
+.nfc-label { font-size: 26rpx; color: #475569; font-weight: bold; margin-bottom: 10rpx; }
+.nfc-input { background: rgba(0,0,0,0.04); padding: 20rpx; border-radius: 12rpx; font-size: 28rpx; color: #1e293b; border: 1px solid #e2e8f0; }
+.nfc-btn { background: linear-gradient(90deg, #8b5cf6, #a855f7); color: white; border-radius: 40rpx; margin-top: 30rpx; font-weight: bold; font-size: 30rpx; box-shadow: 0 4rpx 15rpx rgba(139,92,246,0.3); }

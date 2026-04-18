@@ -1,0 +1,76 @@
+<scroll-view class="page-container" scroll-y>
+  <view class="glass-card header-card">
+    <view class="title-row">
+      <view class="titles">
+        <text class="main-title">智慧农业 移动大脑</text>
+        <text class="sub-title">Cloud-Edge Smart Farm</text>
+      </view>
+      <view class="status-badge {{isOnline ? 'online-bg' : 'offline-bg'}}">
+        <view class="pulse-dot"></view>
+        <text>{{isOnline ? 'Online' : 'Offline'}}</text>
+      </view>
+    </view>
+    <view class="env-eval-box {{envStatusClass}}"><text class="env-text">{{envStatusText}}</text></view>
+  </view>
+
+  <text class="section-title">📊 边缘节点实时遥测</text>
+  <view class="sensor-grid">
+    <view class="glass-card sensor-card"><view class="s-icon">🌡️</view><text class="s-label">温度</text><text class="s-val c-temp">{{fmt.temp}} <text class="s-unit">℃</text></text></view>
+    <view class="glass-card sensor-card"><view class="s-icon">💧</view><text class="s-label">湿度</text><text class="s-val c-humi">{{fmt.humi}} <text class="s-unit">%</text></text></view>
+    <view class="glass-card sensor-card"><view class="s-icon">💨</view><text class="s-label">CO2</text><text class="s-val c-co2">{{fmt.co2}} <text class="s-unit">ppm</text></text></view>
+    <view class="glass-card sensor-card"><view class="s-icon">☣️</view><text class="s-label">TVOC</text><text class="s-val c-tvoc">{{fmt.tvoc}} <text class="s-unit">ppb</text></text></view>
+    <view class="glass-card sensor-card"><view class="s-icon">☀️</view><text class="s-label">光照</text><text class="s-val c-als">{{fmt.als}} <text class="s-unit">Lux</text></text></view>
+    <view class="glass-card sensor-card"><view class="s-icon">📏</view><text class="s-label">接近传感</text><text class="s-val c-ps">{{fmt.ps}}</text></view>
+  </view>
+
+  <view class="section-title-row">
+    <text class="section-title">🌍 气象局室外数据</text>
+    <text class="city-badge">📍 {{outdoor.city}}</text>
+  </view>
+  <view class="glass-card ai-card">
+    <view class="ai-stats-row">
+      <view class="ai-stat-box"><text class="ai-label">室外气温</text><text class="ai-val predict">{{outdoor.temp}} <text class="s-unit">℃</text></text></view>
+      <view class="ai-stat-box border-left"><text class="ai-label">室外湿度</text><text class="ai-val c-humi">{{outdoor.humi}} <text class="s-unit">%</text></text></view>
+      <view class="ai-stat-box border-left"><text class="ai-label">地表风速</text><text class="ai-val c-ps">{{outdoor.wind}}</text></view>
+    </view>
+  </view>
+
+  <view class="section-title-row">
+    <text class="section-title">📶 NFC 边缘无感配网</text>
+    <text class="city-badge" bindtap="toggleNfcPanel" style="background: rgba(139,92,246,0.1); color:#8b5cf6;">{{nfc_show ? '收起面板' : '点击配置网络'}}</text>
+  </view>
+  <view class="glass-card nfc-section" wx:if="{{nfc_show}}">
+    <view class="nfc-input-group">
+      <text class="nfc-label">Wi-Fi 账号 (SSID)</text>
+      <input bindinput="bind_wifi_ssid_Input" placeholder="请输入WiFi名称" />
+    </view>
+    <view class="nfc-input-group" style="margin-top: 20px;">
+      <text class="nfc-label">Wi-Fi 密码</text>
+      <input bindinput="bind_wifi_passwd_Input" placeholder="请输入WiFi密码" />
+    </view>
+    <button class="nfc-btn" bindtap="bind_wifi_start_set_button">📱 手机靠近开发板写入网络</button>
+  </view>
+
+  <text class="section-title">🚀 边缘执行器控制</text>
+  <view class="glass-card control-section">
+    <view class="control-box highlight-box">
+      <view class="c-info">
+        <text class="c-name">🤖 智能边缘模糊控制</text>
+        <text class="c-desc">开启后由 Hi3861 边缘端进行决策调控</text>
+      </view>
+      <switch checked="{{isAutoMode}}" bindchange="onAutoModeChange" color="#8b5cf6"/>
+    </view>
+    <view class="control-box" style="border-bottom: none;">
+      <view class="c-info">
+        <text class="c-name">🌀 强制排风系统</text>
+        <text class="c-desc {{isAutoMode ? 'desc-disabled' : 'desc-normal'}}">{{isAutoMode ? '🔒 智能模式托管中，手动已锁定' : '👆 自由开关风扇状态'}}</text>
+      </view>
+      <switch checked="{{isFanOn}}" bindchange="onFanSwitchChange" color="#10b981" disabled="{{isAutoMode}}"/>
+    </view>
+  </view>
+
+  <text class="section-title">📟 系统底层通信日志</text>
+  <view class="terminal-box">
+    <view class="log-line" wx:for="{{sysLogs}}" wx:key="*this">{{item}}</view>
+  </view>
+</scroll-view>
